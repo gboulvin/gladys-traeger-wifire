@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Traeger WiFIRE integration through the Traeger cloud: grills discovered from the account, with grill, probe and target temperatures, an adjustable target and a shutdown switch.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices, weather provider and example scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-traeger-wifire/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-traeger-wifire/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-traeger-wifire/releases/tag/v1.1.0

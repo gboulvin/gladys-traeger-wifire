@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Traeger WiFIRE integration, created from the Gladys JavaScript template.
+- Traeger WiFIRE integration through the Traeger cloud: grills discovered from the account, with grill, probe and target temperatures, an adjustable target and a shutdown switch.
+- Scene triggers (grill at temperature, probe target reached, grill offline), scene actions (set the temperature, shut down) and a "Grill status" dashboard widget.
+- Descriptions, manifest texts and documentation in English, French, German and Spanish; cover image.
+
+### Changed
+
+- The Gladys integration SDK is at its latest version (0.16.1).
+
+### Removed
+
+- The demonstration devices, weather provider and example scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-traeger-wifire/commits/main

@@ -3,147 +3,283 @@
   "type": "device",
   "name": "Traeger WiFIRE",
   "description": {
-    "en": "Barbecues Traeger",
-    "fr": "Intégration Traeger WiFIRE pour Gladys Assistant.",
-    "de": "Traeger WiFIRE-Integration für Gladys Assistant.",
-    "es": "Integración de Traeger WiFIRE para Gladys Assistant."
+    "en": "Monitor and control your Traeger WiFIRE grills through the Traeger cloud",
+    "fr": "Suivez et pilotez vos grills Traeger WiFIRE via le cloud Traeger",
+    "de": "Traeger-WiFIRE-Grills über die Traeger-Cloud überwachen und steuern",
+    "es": "Supervise y controle sus parrillas Traeger WiFIRE mediante la nube de Traeger"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-traeger-wifire:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-traeger-wifire/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Traeger account",
+        "fr": "Compte Traeger",
+        "de": "Traeger-Konto",
+        "es": "Cuenta Traeger"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the e-mail and password of your Traeger app account. The grills are reached through the Traeger cloud.",
+        "fr": "Connectez-vous avec l'e-mail et le mot de passe de votre compte de l'application Traeger. Les grills sont joints via le cloud Traeger.",
+        "de": "Melden Sie sich mit E-Mail und Passwort Ihres Traeger-App-Kontos an. Die Grills werden über die Traeger-Cloud erreicht.",
+        "es": "Inicie sesión con el correo y la contraseña de su cuenta de la app Traeger. Las parrillas se alcanzan mediante la nube de Traeger."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
       "key": "unit",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Temperature unit",
+        "fr": "Unité de température",
+        "de": "Temperatureinheit",
+        "es": "Unidad de temperatura"
+      },
       "required": false,
-      "default": "celsius",
+      "default": "fahrenheit",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "fahrenheit",
+          "label": {
+            "en": "Fahrenheit",
+            "fr": "Fahrenheit",
+            "de": "Fahrenheit",
+            "es": "Fahrenheit"
+          }
+        },
+        {
+          "value": "celsius",
+          "label": {
+            "en": "Celsius",
+            "fr": "Celsius",
+            "de": "Celsius",
+            "es": "Celsius"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the grills are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des grills, en secondes (une minute minimum).",
+        "de": "Wie oft die Grills abgefragt werden, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se leen las parrillas, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Traeger account",
+        "fr": "Tester le compte Traeger",
+        "de": "Traeger-Konto testen",
+        "es": "Probar la cuenta Traeger"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "grill_ready",
+      "label": {
+        "en": "Grill at temperature",
+        "fr": "Grill à température",
+        "de": "Grill auf Temperatur",
+        "es": "Parrilla a temperatura"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A lit grill reached its target temperature.",
+        "fr": "Un grill allumé a atteint sa température cible.",
+        "de": "Ein eingeschalteter Grill hat seine Zieltemperatur erreicht.",
+        "es": "Una parrilla encendida alcanzó su temperatura objetivo."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "grill",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "probe_target_reached",
+      "label": {
+        "en": "Probe target reached",
+        "fr": "Sonde à la cible",
+        "de": "Fühler-Ziel erreicht",
+        "es": "Sonda en el objetivo"
+      },
+      "description": {
+        "en": "The meat probe reached its target temperature.",
+        "fr": "La sonde à viande a atteint sa température cible.",
+        "de": "Der Fleischthermometer-Fühler hat seine Zieltemperatur erreicht.",
+        "es": "La sonda de carne alcanzó su temperatura objetivo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "grill",
+          "type": "string",
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Temperature",
+            "fr": "Température",
+            "de": "Temperatur",
+            "es": "Temperatura"
+          }
+        }
+      ]
+    },
+    {
+      "key": "grill_offline",
+      "label": {
+        "en": "Grill offline",
+        "fr": "Grill hors ligne",
+        "de": "Grill offline",
+        "es": "Parrilla sin conexión"
+      },
+      "description": {
+        "en": "A grill lost its connection to the Traeger cloud.",
+        "fr": "Un grill a perdu sa connexion au cloud Traeger.",
+        "de": "Ein Grill hat die Verbindung zur Traeger-Cloud verloren.",
+        "es": "Una parrilla perdió la conexión con la nube de Traeger."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "grill",
+          "type": "string",
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_temperature",
+      "label": {
+        "en": "Set the grill temperature",
+        "fr": "Régler la température du grill",
+        "de": "Grilltemperatur einstellen",
+        "es": "Ajustar la temperatura de la parrilla"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Set the target temperature of a grill (in the unit of the integration).",
+        "fr": "Règle la température cible d'un grill (dans l'unité de l'intégration).",
+        "de": "Stellt die Zieltemperatur eines Grills ein (in der Einheit der Integration).",
+        "es": "Ajusta la temperatura objetivo de una parrilla (en la unidad de la integración)."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,28 +287,100 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          },
+          "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Target temperature",
+            "fr": "Température cible",
+            "de": "Zieltemperatur",
+            "es": "Temperatura objetivo"
+          },
+          "required": true,
+          "min": 75,
+          "max": 500
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shutdown_grill",
+      "label": {
+        "en": "Shut down the grill",
+        "fr": "Éteindre le grill",
+        "de": "Grill ausschalten",
+        "es": "Apagar la parrilla"
+      },
+      "description": {
+        "en": "Start the cool-down cycle of a grill.",
+        "fr": "Lance le cycle de refroidissement d'un grill.",
+        "de": "Startet den Abkühlzyklus eines Grills.",
+        "es": "Inicia el ciclo de enfriamiento de una parrilla."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Grill",
+            "fr": "Grill",
+            "de": "Grill",
+            "es": "Parrilla"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "grill_status",
+      "label": {
+        "en": "Grill status",
+        "fr": "État des grills",
+        "de": "Grill-Status",
+        "es": "Estado de las parrillas"
       },
-      "icon": "activity",
+      "description": {
+        "en": "State and temperature of your grills, with a shutdown button.",
+        "fr": "État et température de vos grills, avec un bouton pour les éteindre.",
+        "de": "Status und Temperatur Ihrer Grills, mit Ausschalt-Taste.",
+        "es": "Estado y temperatura de sus parrillas, con botón de apagado."
+      },
+      "icon": "flame",
       "action_timeout_seconds": 15
     }
   ]

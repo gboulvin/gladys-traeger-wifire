@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1f2a30"/>
+  <rect y="400" width="800" height="134" fill="#162026"/>
+  <!-- grill body -->
+  <path d="M250 250 a150 150 0 0 1 300 0 z" fill="#3b4a52"/>
+  <rect x="240" y="250" width="320" height="26" rx="8" fill="#5a6c75"/>
+  <rect x="285" y="215" width="12" height="35" rx="4" fill="#1f2a30"/>
+  <rect x="505" y="150" width="14" height="60" rx="5" fill="#1f2a30"/>
+  <!-- legs -->
+  <path d="M290 276 L260 380 M510 276 L540 380" stroke="#5a6c75" stroke-width="12" stroke-linecap="round"/>
+  <rect x="330" y="276" width="140" height="60" rx="10" fill="#2c3840"/>
+  <!-- flame -->
+  <path d="M400 130 C440 170 450 205 420 235 C412 225 408 215 408 205 C395 215 380 230 392 245 C360 232 350 195 378 165 C385 178 392 182 398 180 C395 160 395 145 400 130 Z" fill="#e8532b"/>
+  <path d="M402 190 C418 205 420 222 408 235 C396 228 392 214 402 190 Z" fill="#f6a623"/>
+  <!-- WiFi arcs -->
+  <g fill="none" stroke="#f6a623" stroke-width="9" stroke-linecap="round">
+    <path d="M620 110 a45 45 0 0 1 70 0"/>
+    <path d="M601 85 a75 75 0 0 1 108 0"/>
+  </g>
+  <circle cx="655" cy="132" r="8" fill="#f6a623"/>
+  <text x="400" y="460" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Traeger WiFIRE</text>
+  <text x="400" y="502" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#f6a623">Gladys Assistant</text>
+</svg>

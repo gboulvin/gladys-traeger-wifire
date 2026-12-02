@@ -1,21 +1,23 @@
 # Traeger WiFIRE
 
-Intégration Traeger WiFIRE pour Gladys Assistant.
+Suivez et pilotez vos grills Traeger WiFIRE depuis Gladys, via le cloud Traeger.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Traeger WiFIRE** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes, cherchez **Traeger WiFIRE** et cliquez sur **Installer**.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Saisissez l'e-mail et le mot de passe de votre compte de l'application Traeger, choisissez l'unité de température et l'intervalle de rafraîchissement, puis enregistrez. Le bouton **Tester le compte Traeger** vérifie la connexion. Le compte sert uniquement à joindre le cloud Traeger ; le mot de passe est stocké comme un secret.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Chaque grill du compte est trouvé par un scan et ajouté comme appareil : température du grill, température de la sonde, température cible (réglable) et interrupteur « Allumé » (il ne peut qu'éteindre : un grill ne s'allume jamais à distance).
+
+## Scènes et tableaux de bord
+
+**Déclencheurs** : grill à température, sonde à la cible, grill hors ligne. **Actions** : régler la température du grill, éteindre le grill. **Widget** : _État des grills_ affiche l'état et la température de vos grills, avec un bouton pour les éteindre.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-traeger-wifire/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-traeger-wifire/issues). Traeger ne publie pas d'API officielle : si le cloud change, l'intégration peut cesser de fonctionner jusqu'à sa mise à jour.

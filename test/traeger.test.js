@@ -35,6 +35,8 @@ test('lists the grills after signing in, once per token', async () => {
   await client.listGrills();
   assert.equal(calls.filter((c) => c.url.includes('cognito')).length, 1);
   assert.equal(calls.at(-1).init.headers.Authorization, 'tok');
+  // A silent server must not block the integration: every request has a deadline.
+  for (const { init } of calls) assert.ok(init.signal instanceof AbortSignal);
 });
 
 test('sends commands as "code,value"', async () => {

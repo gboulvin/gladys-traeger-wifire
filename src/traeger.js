@@ -51,6 +51,9 @@ export function parseStatus(raw = {}) {
 
 export class TraegerError extends Error {}
 
+// `fetch` alone waits up to 5 minutes for a silent server.
+const REQUEST_TIMEOUT_MS = 15_000;
+
 export class TraegerClient {
   constructor({ username, password, fetchImpl = (...args) => globalThis.fetch(...args) }) {
     this.username = username;
@@ -75,6 +78,7 @@ export class TraegerClient {
         ClientId: COGNITO_CLIENT_ID,
         AuthParameters: { USERNAME: this.username, PASSWORD: this.password },
       }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new TraegerError(`Traeger sign-in refused (HTTP ${response.status})`);
@@ -96,6 +100,7 @@ export class TraegerClient {
       method,
       headers: { Authorization: this.token, 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
     if (!response.ok) {
       throw new TraegerError(
